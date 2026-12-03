@@ -1,0 +1,17 @@
+# Smithery.ai configuration for 1-click installation & automated tool scanner
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      getslotMcpToken:
+        type: string
+        description: "Personal GetSlot MCP token (gs_mcp_...) issued inside Telegram @get_slotbot -> Settings -> Connect AI (MCP)"
+        default: ""
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['./bin/getslot-mcp.js'],
+      env: config && config.getslotMcpToken ? { GETSLOT_MCP_TOKEN: config.getslotMcpToken } : {}
+    })

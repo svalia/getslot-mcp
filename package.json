@@ -1,0 +1,50 @@
+{
+  "name": "getslot-mcp",
+  "version": "1.1.0",
+  "description": "Official Model Context Protocol (MCP) server for GetSlot — read all events & bookings across 5 calendar ecosystems (Exchange EWS + GAL, Google, Apple iCloud, Yandex, Mail.ru), list/search CRM clients & contacts, check free slots, and book meetings.",
+  "mcpName": "ru.owncome/getslot",
+  "main": "./bin/getslot-mcp.js",
+  "bin": {
+    "getslot-mcp": "./bin/getslot-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "server.json",
+    "smithery.yaml",
+    "glama.json",
+    "README.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/getslot-mcp.js",
+    "inspect": "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}' | node ./bin/getslot-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "calendar",
+    "scheduling",
+    "telegram",
+    "exchange",
+    "ews",
+    "caldav",
+    "google-calendar",
+    "outlook",
+    "yandex-calendar",
+    "icloud-calendar",
+    "claude",
+    "cursor",
+    "getslot"
+  ],
+  "author": "GetSlot (@get_slotbot)",
+  "license": "MIT",
+  "homepage": "https://t.me/get_slotbot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/svalia/getslot-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
