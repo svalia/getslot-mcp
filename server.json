@@ -1,10 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "ru.owncome/getslot",
+  "name": "io.github.svalia/getslot",
   "title": "GetSlot Unified Calendar, Clients & Telegram Scheduling MCP",
-  "description": "Read all events & client bookings across 5 calendar ecosystems (Exchange EWS + GAL, Google, Apple iCloud, Yandex, Mail.ru), list/search CRM clients & contacts, compute unified free slots, intersect colleague availability, and create meetings or client bookings.",
-  "version": "1.1.0",
-  "websiteUrl": "https://t.me/get_slotbot",
+  "description": "Read events, free slots, GAL/CRM clients & book meetings across Exchange, Google & Apple iCloud.",
+  "version": "1.1.1",
+  "websiteUrl": "https://t.me/get_slotbot?start=src_mcp_registry",
+  "icons": [
+    {
+      "src": "https://owncome.ru/getslot/assets/brand/getslot-on-cream-appicon.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/svalia/getslot-mcp",
     "source": "github"
@@ -17,24 +24,6 @@
         {
           "name": "Authorization",
           "description": "Bearer token issued inside @get_slotbot -> Settings -> Connect AI (MCP)",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
-    }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "getslot-mcp",
-      "version": "1.1.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "GETSLOT_MCP_TOKEN",
-          "description": "Personal GetSlot MCP token (gs_mcp_...) issued in @get_slotbot -> Settings -> Connect AI (MCP)",
           "isRequired": false,
           "isSecret": true
         }

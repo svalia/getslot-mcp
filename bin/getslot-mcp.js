@@ -28,43 +28,75 @@ function resolveToken() {
 const MCP_TOOLS = [
   {
     name: "getslot_list_calendars",
+    title: "List Connected Calendars",
     description:
-      "List the user's connected calendars (Exchange EWS, Google, Yandex, Apple iCloud, Mail.ru) and sync states.",
+      "List the user's connected calendars (Exchange EWS, Google, Yandex, Apple iCloud, Mail.ru) and their real-time sync states.",
+    annotations: {
+      title: "List Connected Calendars",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: { type: "object", properties: {}, required: [] },
   },
   {
     name: "getslot_list_events",
+    title: "List Events & Bookings",
     description:
       "Read all scheduled meetings, calendar events, and client bookings across ALL connected calendars and GetSlot for a date or date range (defaults to today), including attendees, organizers, client contacts, locations, join links, and free windows.",
+    annotations: {
+      title: "List Events & Bookings",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
         date: { type: "string", description: "Single local date YYYY-MM-DD (defaults to today)" },
         date_from: { type: "string", description: "Optional range start date YYYY-MM-DD" },
         date_to: { type: "string", description: "Optional range end date YYYY-MM-DD (max 31 days)" },
-        tz_name: { type: "string", default: "Europe/Moscow", description: "IANA timezone name" },
+        tz_name: { type: "string", default: "Europe/Moscow", description: "IANA timezone name (e.g. Europe/Moscow, UTC)" },
       },
       required: [],
     },
   },
   {
     name: "getslot_get_free_slots",
+    title: "Get Unified Free Slots",
     description:
-      "Get unified free booking slots across ALL connected calendars (Exchange EWS, Google, Yandex, Apple iCloud, Mail.ru).",
+      "Compute unified free booking slots across ALL connected calendars (Exchange EWS, Google, Yandex, Apple iCloud, Mail.ru).",
+    annotations: {
+      title: "Get Unified Free Slots",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
         date: { type: "string", description: "Target local date YYYY-MM-DD" },
-        duration_min: { type: "integer", default: 30, description: "Slot duration in minutes" },
-        tz_name: { type: "string", default: "Europe/Moscow", description: "IANA timezone name" },
+        duration_min: { type: "integer", default: 30, description: "Desired meeting slot duration in minutes (default 30)" },
+        tz_name: { type: "string", default: "Europe/Moscow", description: "IANA timezone name for returned slot times" },
       },
       required: ["date"],
     },
   },
   {
     name: "getslot_list_contacts",
+    title: "List Clients & Contacts",
     description:
       "List or search the user's GetSlot CRM clients (name, phone, email, Telegram username, notes) AND contacts/colleagues (Exchange GAL, Google Directory, cached contacts) so you can view who they are and book meetings or client appointments with them.",
+    annotations: {
+      title: "List Clients & Contacts",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -85,8 +117,16 @@ const MCP_TOOLS = [
   },
   {
     name: "getslot_find_colleagues",
+    title: "Find Corporate Colleagues",
     description:
       "Search the user's Exchange GAL / Google Directory / CardDAV contacts by name, email, job title, or department.",
+    annotations: {
+      title: "Find Corporate Colleagues",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -97,8 +137,16 @@ const MCP_TOOLS = [
   },
   {
     name: "getslot_check_people_availability",
+    title: "Check People Availability",
     description:
-      "Check free/busy status for the user and invited colleagues on a given date and window.",
+      "Check free/busy status for the user and invited colleagues on a given date and UTC time window.",
+    annotations: {
+      title: "Check People Availability",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -107,25 +155,33 @@ const MCP_TOOLS = [
           items: { type: "string" },
           description: "List of colleague emails to intersect availability with",
         },
-        date: { type: "string", description: "Target date YYYY-MM-DD" },
+        date: { type: "string", description: "Target local date YYYY-MM-DD" },
         start_utc: { type: "string", description: "Window start ISO-8601 UTC timestamp" },
         end_utc: { type: "string", description: "Window end ISO-8601 UTC timestamp" },
-        tz_name: { type: "string", default: "Europe/Moscow" },
+        tz_name: { type: "string", default: "Europe/Moscow", description: "IANA timezone name for displaying results" },
       },
       required: ["attendee_emails", "date", "start_utc", "end_utc"],
     },
   },
   {
     name: "getslot_create_meeting",
+    title: "Create Meeting or Client Booking",
     description:
       "Create a meeting, task, or client booking in GetSlot and sync to the user's calendar. Supports inviting contacts by email (`attendees`) or booking a CRM client (`client_id` or `guest_name`/`guest_email`/`guest_phone`).",
+    annotations: {
+      title: "Create Meeting or Client Booking",
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
         title: { type: "string", description: "Meeting or booking title" },
         start_utc: { type: "string", description: "Start ISO-8601 UTC timestamp" },
         end_utc: { type: "string", description: "End ISO-8601 UTC timestamp" },
-        kind: { type: "string", enum: ["event", "task", "client_booking"], default: "event" },
+        kind: { type: "string", enum: ["event", "task", "client_booking"], default: "event", description: "Entry type: event (meeting), task, or client_booking" },
         attendees: {
           type: "array",
           items: { type: "string" },
@@ -138,9 +194,9 @@ const MCP_TOOLS = [
         service_id: { type: "string", description: "Optional GetSlot service ID" },
         location: { type: "string", description: "Meeting room, address, or video call link" },
         description: { type: "string", description: "Optional notes or agenda" },
-        remind_24h_enabled: { type: "boolean", default: true },
-        check_conflicts: { type: "boolean", default: true },
-        tz_name: { type: "string", default: "Europe/Moscow" },
+        remind_24h_enabled: { type: "boolean", default: true, description: "Whether to schedule automatic 24h & 2h Telegram reminders for client bookings" },
+        check_conflicts: { type: "boolean", default: true, description: "Whether to check for overlapping calendar events before creating" },
+        tz_name: { type: "string", default: "Europe/Moscow", description: "IANA timezone name for the meeting" },
       },
       required: ["title", "start_utc", "end_utc"],
     },
